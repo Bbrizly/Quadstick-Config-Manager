@@ -493,6 +493,53 @@ if (args.Contains("--drew4"))
     return;
 }
 
+// Drew's note of 2026-11-29: through a Mayflash adapter the face buttons
+// land by position, so the Words switch has a Switch style that says so.
+if (args.Contains("--drew5"))
+{
+    Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
+    Settings.Save(new AppSettings { TutorialSeen = true, RememberWindow = false, DeviceCards = false, Language = lang });
+
+    const string Faces = "Profile Name,,Gameplay\nmygame.csv\nOutputs,Function,usb\n"
+        + "A,normal,mp_center_sip\nB,normal,mp_center_puff\nX,normal,mp_center_sip_soft\n"
+        + "Y,normal,mp_center_puff_soft\nleft_trigger,normal,mp_left_sip\n";
+
+    void SwitchWords(MainWindow w)
+    {
+        w.Height = 1000;
+        w.LoadProfile(ProfileFile.Load(Faces));
+        w.SelectZoneForPreview("mp_center");
+        w.CycleLabelStyleForPreview(); // plain English -> Xbox
+        w.CycleLabelStyleForPreview(); // Xbox -> Switch
+        Dispatcher.UIThread.RunJobs();
+        w.UpdateLayout();
+    }
+
+    Capture("1-switch-names", SwitchWords);
+
+    // The picker on the Switch group: one entry per button, each saying the
+    // Xbox name the file gets.
+    Capture("2-switch-picker", w =>
+    {
+        SwitchWords(w);
+        var press = w.GetVisualDescendants().OfType<Button>().First(b =>
+            (AutomationProperties.GetName(b) ?? "").StartsWith("Game button pressed by", StringComparison.Ordinal));
+        press.Flyout!.ShowAt(press);
+        Dispatcher.UIThread.RunJobs();
+        var panel = (Control)((Flyout)press.Flyout!).Content!;
+        void Tap(string prefix) => panel.GetVisualDescendants().OfType<Button>()
+            .First(b => (AutomationProperties.GetName(b) ?? "").StartsWith(prefix, StringComparison.Ordinal))
+            .RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Tap("Controller");
+        Dispatcher.UIThread.RunJobs();
+        Tap(QuadStick.App.Strings.Outputs_SwitchButtons);
+        Dispatcher.UIThread.RunJobs();
+    });
+
+    Console.WriteLine($"Drew's fifth set written to {outDir}");
+    return;
+}
+
 // The September round of Drew Redepenning's review: less on each settings
 // group, plainer words, and a picture that follows what is picked on the left.
 if (args.Contains("--drew3"))
