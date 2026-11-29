@@ -663,11 +663,20 @@ public static class OutputVisuals
         return plate;
     }
 
-    static TextBlock CenteredLetter(string symbol) => new()
+    // A Canvas ignores alignment, so a padded TextBlock sat the letter on the
+    // circle's top edge. The grid does the centring.
+    static Grid CenteredLetter(string symbol) => new()
     {
-        Text = symbol, Width = 24, Height = 24, FontSize = 10,
-        FontWeight = FontWeight.SemiBold, TextAlignment = TextAlignment.Center,
-        VerticalAlignment = VerticalAlignment.Center, Padding = new Thickness(0, 5, 0, 0),
+        Width = 24, Height = 24,
+        Children =
+        {
+            new TextBlock
+            {
+                Text = symbol, FontSize = 10, FontWeight = FontWeight.SemiBold,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+            },
+        },
     };
 
     static void AddLine(Canvas canvas, Point from, Point to, string brush, double thickness)
