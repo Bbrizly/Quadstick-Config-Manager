@@ -50,7 +50,7 @@ public partial class MainWindow
     {
         if (_file is null) { Status(Strings.Main_OpenOrCreateAProfile); return; }
 
-        var html = ReferenceSheet.Build(_file.Document, DateTime.Now, _labelStyle == 2);
+        var html = ReferenceSheet.Build(_file.Document, DateTime.Now, NameStyle);
         try { await File.WriteAllTextAsync(path, html); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {

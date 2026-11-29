@@ -1905,8 +1905,26 @@
   <data name="Main_StopAskingAboutCrashReports" xml:space="preserve">
     <value>क्रैश रिपोर्ट के बारे में पूछना बंद करें</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>कैप्चर बटन</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>Switch {0}</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>HOME बटन</value>
+  </data>
   <data name="Main_SwitchJacks" xml:space="preserve">
     <value>स्विच जैक्स</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>माइनस बटन</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>प्लस बटन</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>{0} बटन</value>
   </data>
   <data name="Main_TabMovesBetweenFieldsArrows" xml:space="preserve">
     <value>Tab फ़ील्ड्स के बीच ले जाता है, ऐरो सुझाव सूचियों में नेविगेट करते हैं, Enter पुष्टि करता है। Ctrl/Cmd+O खोलें, S सेव करें, N नया, Z पूर्ववत करें, I इंस्टॉल करें, D डिवाइस व्यू और लिस्ट व्यू के बीच स्विच करें, H यह गाइड। F1 भी कहीं से भी यह गाइड खोलता है। किसी समस्या को चुनना, या Fix first problem बटन, फोकस को सीधे उस पर ले जाता है। हर कंट्रोल स्क्रीन रीडर को अपने बारे में बताता है।</value>
@@ -2110,8 +2128,11 @@
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>शब्द रॉ लिस्ट-व्यू नामों के रूप में दिखाए जा रहे हैं। सामान्य अंग्रेज़ी पर स्विच करें।</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>शब्द Xbox स्टाइल बटन नामों के रूप में दिखाए जा रहे हैं। रॉ लिस्ट-व्यू नामों पर स्विच करें।</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>शब्द Nintendo Switch बटन नामों के रूप में दिखाए जा रहे हैं। Mayflash जैसे एडाप्टर से A और B आपस में जगह बदलते हैं, और X और Y भी। USB एमुलेशन मोड 5 पर सेट मोड सीधे Switch में लगता है, जहाँ सिर्फ़ X और Y बदलते हैं। अगला: लिस्ट व्यू के कच्चे नाम।</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>शब्द Xbox स्टाइल बटन नामों के रूप में दिखाए जा रहे हैं। अगला: Nintendo Switch नाम।</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>शब्द सामान्य अंग्रेज़ी में दिखाए जा रहे हैं। Xbox स्टाइल बटन नामों पर स्विच करें।</value>
@@ -2121,6 +2142,9 @@
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>शब्द: सामान्य अंग्रेज़ी</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>शब्द: Switch</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>शब्द: Xbox स्टाइल</value>
@@ -2413,11 +2437,17 @@
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>PlayStation बटन</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>Nintendo Switch बटन</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>TV रिमोट</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>TV रिमोट</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>{0} के रूप में लिखा जाता है</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>Xbox बटन</value>

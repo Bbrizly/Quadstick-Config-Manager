@@ -207,13 +207,13 @@ public class SmokeTests
     }
 
     [AvaloniaFact]
-    public void Label_style_cycles_through_all_three_without_throwing()
+    public void Label_style_cycles_through_all_four_without_throwing()
     {
         var w = NewWindow();
         w.LoadProfile(ProfileFile.NewFromTemplate("smoke.csv"));
         w.SelectZoneForPreview("mp_center");
-        // plain English -> Xbox style -> raw list names -> back to plain
-        for (int k = 0; k < 3; k++) w.CycleLabelStyleForPreview();
+        // plain English -> Xbox style -> Switch -> raw list names -> back to plain
+        for (int k = 0; k < 4; k++) w.CycleLabelStyleForPreview();
         w.Close();
     }
 

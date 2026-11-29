@@ -28,15 +28,15 @@ internal static class ReferenceSheet
 
     static string Enc(string text) => WebUtility.HtmlEncode(text);
 
-    /// <param name="xboxNames">Words the buttons the way the Xbox style does.
+    /// <param name="names">Words the buttons the way the editor's style does.
     /// Raw list names are never used here: this page is for the person in the
     /// chair, not for somebody checking the file.</param>
-    internal static string Build(ProfileDocument doc, DateTime date, bool xboxNames = false)
+    internal static string Build(ProfileDocument doc, DateTime date, ControllerPromptStyle? names = null)
     {
         // By position. Two modes may share a name, and the firmware counts
         // Profile Name segments and never reads the name.
         var modes = doc.Sheets.Where(s => s.Type == SheetType.ProfileName).ToList();
-        var rows = Rows(modes, xboxNames);
+        var rows = Rows(doc, modes, names);
         var title = doc.HeaderName.Length > 0 ? doc.HeaderName
             : doc.CsvFileName is { Length: > 0 } file ? Path.GetFileNameWithoutExtension(file)
             : doc.Title.Length > 0 ? doc.Title
@@ -155,30 +155,34 @@ internal static class ReferenceSheet
     }
 
     // One row per control, or per ordered run of controls, across all modes.
-    static List<Row> Rows(List<ModeSheet> modes, bool xboxNames)
+    static List<Row> Rows(ProfileDocument doc, List<ModeSheet> modes, ControllerPromptStyle? names)
     {
         var rows = new Dictionary<string, Row>(StringComparer.Ordinal);
         for (int m = 0; m < modes.Count; m++)
+        {
+            // Switch names follow each mode's own USB mode, as the editor does.
+            var style = OutputVisuals.IsSwitch(names) ? MainWindow.SwitchStyleFor(doc, modes[m]) : names;
             foreach (var b in modes[m].Bindings)
             {
-                var (key, zone, label, rank, sequence) = Place(b, xboxNames);
+                var (key, zone, label, rank, sequence) = Place(b, style);
                 if (!rows.TryGetValue(key, out var row))
                     rows[key] = row = new Row
                     {
                         Zone = zone, Label = label, Rank = rank, Sequence = sequence,
                         Cells = modes.Select(_ => new List<string>()).ToArray(),
                     };
-                row.Cells[m].Add(Line(b, xboxNames));
+                row.Cells[m].Add(Line(b, style));
             }
+        }
         return rows.Values.ToList();
     }
 
-    static (string Key, string Zone, string Label, int Rank, bool Sequence) Place(Binding b, bool xboxNames)
+    static (string Key, string Zone, string Label, int Rank, bool Sequence) Place(Binding b, ControllerPromptStyle? names)
     {
         // A setting row has no inputs: its column C is the value (Configuration.c,
         // the preference branch). It belongs under the mode's settings, by name.
         if (Vocab.IsPreferenceOverride(b.Output, b.Function))
-            return ("setting\n" + b.Output, "settings", OutputName(b.Output, xboxNames), 0, false);
+            return ("setting\n" + b.Output, "settings", OutputName(b.Output, names), 0, false);
 
         // What the firmware keeps of a row's inputs (Configuration.c, the parsing
         // loop): each cell is looked up, a none or a name it does not know becomes
@@ -211,7 +215,7 @@ internal static class ReferenceSheet
     }
 
     // Already encoded: this goes into a cell as markup, for the bold name.
-    static string Line(Binding b, bool xboxNames)
+    static string Line(Binding b, ControllerPromptStyle? names)
     {
         if (Vocab.IsPreferenceOverride(b.Output, b.Function))
             return Enc(b.Inputs.Count > 0 ? b.Inputs[0] : Strings.Main_NoValue);
@@ -219,7 +223,7 @@ internal static class ReferenceSheet
         var line = new StringBuilder();
         if (b.ActionName.Length > 0)
             line.Append("<strong>").Append(Enc(b.ActionName)).Append("</strong>: ");
-        line.Append(Enc(OutputName(b.Output, xboxNames)));
+        line.Append(Enc(OutputName(b.Output, names)));
         if (FunctionWords(b.Function) is { Length: > 0 } words) line.Append(", ").Append(Enc(words));
         return line.ToString();
     }
@@ -228,11 +232,10 @@ internal static class ReferenceSheet
     // what turns "Kb w" into the name on the key. A token the vocabulary does not
     // have has no friendly name to give, and tidying it would make up a name the
     // file does not hold, so it shows as written.
-    static string OutputName(string token, bool xboxNames) =>
+    static string OutputName(string token, ControllerPromptStyle? names) =>
         token.Length == 0 ? Strings.Main_NothingYet
         : Vocab.AllOutputs.Contains(token) || Vocab.IsPreferenceOverride(token, "")
-            ? OutputVisuals.For(token, t => MainWindow.FriendlyToken(t, xboxNames),
-                xboxNames ? ControllerPromptStyle.Xbox : null).FriendlyLabel
+            ? OutputVisuals.For(token, t => MainWindow.FriendlyToken(t, names), names).FriendlyLabel
             : token;
 
     static string FunctionName(string function) =>

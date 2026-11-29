@@ -115,11 +115,28 @@ public static class Validator
             // A mode's own override wins over the Preferences sheet, and a file
             // that sets neither leaves the mode to whatever the device booted
             // with, which this app cannot see and so says nothing about.
-            WarnAboutXboxTriggers(sheet,
-                modeNumbers.TryGetValue("enable_DS3_emulation", out var em) ? em.Value : fileEmulationMode,
-                issues);
+            WarnAboutXboxTriggers(sheet, EmulationModeOf(sheet, fileEmulationMode), issues);
         }
         return issues;
+    }
+
+    /// <summary>The USB emulation mode a mode runs in, as far as the file
+    /// says: its own enable_DS3_emulation row, else the Preferences sheet's.
+    /// Null when the file leaves it to whatever the device booted with.</summary>
+    public static int? EmulationModeOf(ProfileDocument doc, ModeSheet sheet) =>
+        EmulationModeOf(sheet, EmulationModeFromPreferences(doc));
+
+    static int? EmulationModeOf(ModeSheet sheet, int? fileMode)
+    {
+        int? own = null;
+        // Column C is a mode row's value, and the last row wins, the way the
+        // device applies them in order on the way into the mode.
+        foreach (var b in sheet.Bindings)
+            if (b.Output == "enable_DS3_emulation" && IsPreferenceOverride(b)
+                && b.InputCols.Count > 0 && b.InputCols[0] == 2
+                && int.TryParse(b.Inputs[0].Trim(), out var n))
+                own = n;
+        return own ?? fileMode;
     }
 
     static int? EmulationModeFromPreferences(ProfileDocument doc)

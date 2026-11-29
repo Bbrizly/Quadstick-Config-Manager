@@ -415,16 +415,17 @@ public class DeviceHotspotTests
 
     // A callout is a fixed width, so a word wider than its column is drawn
     // running off the edge and the card cuts it: "Decrement mode" read
-    // "Decremen mode", which is not the name of anything. Xbox style is the
-    // wordiest of the three ("View button", not "Select"), so it is the one
-    // that has to fit.
-    [AvaloniaFact]
-    public void No_word_in_a_callout_is_cut_off()
+    // "Decremen mode", which is not the name of anything. Xbox and Switch are
+    // the wordiest styles ("View button", "Minus button"), so they have to fit.
+    [AvaloniaTheory]
+    [InlineData(1)] // Xbox
+    [InlineData(2)] // Switch
+    public void No_word_in_a_callout_is_cut_off(int clicks)
     {
         var w = Open();
         try
         {
-            w.CycleLabelStyleForPreview(); // plain English -> Xbox style
+            for (int k = 0; k < clicks; k++) w.CycleLabelStyleForPreview();
             w.UpdateLayout();
             foreach (var card in Stage(w).Children.OfType<ToggleButton>())
                 foreach (var text in card.GetVisualDescendants().OfType<TextBlock>())

@@ -1905,8 +1905,26 @@
   <data name="Main_StopAskingAboutCrashReports" xml:space="preserve">
     <value>충돌 보고서에 대해 다시 묻지 않기</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>캡처 버튼</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>Switch {0}</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>HOME 버튼</value>
+  </data>
   <data name="Main_SwitchJacks" xml:space="preserve">
     <value>스위치 잭</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>- 버튼</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>+ 버튼</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>{0} 버튼</value>
   </data>
   <data name="Main_TabMovesBetweenFieldsArrows" xml:space="preserve">
     <value>Tab은 필드 간 이동, 화살표는 제안 목록 탐색, Enter는 확인입니다. Ctrl/Cmd+O 열기, S 저장, N 새로 만들기, Z 실행 취소, I 설치, D 장치 보기와 목록 보기 전환, H 이 안내. F1은 어디서든 이 안내를 엽니다. 문제를 선택하거나 첫 번째 문제 수정 버튼을 누르면 해당 위치로 바로 포커스가 이동합니다. 모든 컨트롤은 스크린 리더에 자신을 알립니다.</value>
@@ -2110,8 +2128,11 @@
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>단어가 목록 보기의 원래 이름으로 표시됩니다. 쉬운 영어로 전환하세요.</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>단어가 Xbox 스타일 버튼 이름으로 표시됩니다. 목록 보기의 원래 이름으로 전환하세요.</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>단어가 Nintendo Switch 버튼 이름으로 표시됩니다. Mayflash 같은 어댑터를 거치면 A와 B, X와 Y가 서로 바뀝니다. USB 에뮬레이션 모드 5로 설정한 모드는 Switch에 바로 연결되며, X와 Y만 바뀝니다. 다음: 목록 보기의 원래 이름.</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>단어가 Xbox 스타일 버튼 이름으로 표시됩니다. 다음: Nintendo Switch 이름.</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>단어가 쉬운 영어로 표시됩니다. Xbox 스타일 버튼 이름으로 전환하세요.</value>
@@ -2121,6 +2142,9 @@
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>단어: 쉬운 영어</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>단어: Switch</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>단어: Xbox 스타일</value>
@@ -2413,11 +2437,17 @@
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>PlayStation 버튼</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>Nintendo Switch 버튼</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>TV 리모컨</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>TV 리모컨</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>{0}(으)로 기록됨</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>Xbox 버튼</value>

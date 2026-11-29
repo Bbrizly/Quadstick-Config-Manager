@@ -49,6 +49,10 @@ public enum ControllerPromptStyle
 {
     Playstation,
     Xbox,
+    // A Switch reached through an adapter that maps by position (Mayflash),
+    // and one the QuadStick drives itself in USB mode 5. Only A and B differ.
+    SwitchAdapter,
+    SwitchDirect,
 }
 
 public enum ControllerStickSide
@@ -156,6 +160,17 @@ public static class OutputVisuals
             var style = promptStyle ?? (IsXboxToken(normalized) || IsXboxLabel(label)
                 ? ControllerPromptStyle.Xbox
                 : ControllerPromptStyle.Playstation);
+            // No Switch art is bundled, so the drawn letter stands in for it.
+            if (SwitchLetter(normalized, style) is { } letter)
+                return new(raw, OutputVisualKind.FaceButton, label, letter,
+                    FaceButton: letter switch
+                    {
+                        "A" => ControllerFaceButton.A,
+                        "B" => ControllerFaceButton.B,
+                        "Y" => ControllerFaceButton.Y,
+                        _ => ControllerFaceButton.X,
+                    },
+                    PromptStyle: style);
             return new(raw, OutputVisualKind.FaceButton, label, faceSymbol,
                 FaceButton: face, PromptStyle: style,
                 AssetKey: FaceButtonAssetKey(style, face, normalized));
@@ -183,7 +198,7 @@ public static class OutputVisuals
             return new(raw, OutputVisualKind.Joystick, label,
                 stickDirection is { } d ? DirectionSymbol(d) : null,
                 Direction: stickDirection, StickSide: side, PromptStyle: style,
-                AssetKey: isStickClick ? StickAssetKey(style, side) : null,
+                AssetKey: isStickClick && !IsSwitch(style) ? StickAssetKey(style, side) : null,
                 // The drawing says both halves now: a letter beside the well
                 // for the stick, a wedge on the rim for the direction. Words
                 // beside it would only repeat what the picture already shows,
@@ -927,6 +942,24 @@ public static class OutputVisuals
         return id != 0;
     }
 
+    internal static bool IsSwitch(ControllerPromptStyle? style) =>
+        style is ControllerPromptStyle.SwitchAdapter or ControllerPromptStyle.SwitchDirect;
+
+    /// <summary>The letter on the Switch button a face token presses. The
+    /// QuadStick sends the Xbox or PlayStation button; an adapter hands it on
+    /// by position, so Xbox A (bottom) is Switch B (bottom). In USB mode 5 the
+    /// firmware wires A to A and B to B and X/Y by position (DataFlow.c, the
+    /// Nintendo Switch branch). Null for a token that is not a face button.</summary>
+    internal static string? SwitchLetter(string token, ControllerPromptStyle? style) =>
+        !IsSwitch(style) ? null : token switch
+        {
+            "x" or "A" => style == ControllerPromptStyle.SwitchDirect ? "A" : "B",
+            "circle" or "B" => style == ControllerPromptStyle.SwitchDirect ? "B" : "A",
+            "square" or "X" => "Y",
+            "triangle" or "Y" => "X",
+            _ => null,
+        };
+
     static bool IsXboxToken(string token) => token is "A" or "B" or "X" or "Y";
 
     static bool IsXboxLabel(string label) =>
@@ -1041,6 +1074,7 @@ public static class OutputVisuals
                                   bool isTrigger)
     {
         var letter = side == ControllerStickSide.Left ? "L" : "R";
+        if (IsSwitch(style)) return isTrigger ? "Z" + letter : letter;
         return style == ControllerPromptStyle.Xbox
             ? letter + (isTrigger ? "T" : "B")
             : letter + (isTrigger ? "2" : "1");

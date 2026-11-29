@@ -1905,8 +1905,26 @@
   <data name="Main_StopAskingAboutCrashReports" xml:space="preserve">
     <value>التوقف عن السؤال بشأن تقارير الأعطال</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>زر الالتقاط</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>Switch {0}</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>زر HOME</value>
+  </data>
   <data name="Main_SwitchJacks" xml:space="preserve">
     <value>منافذ المفاتيح</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>زر الطرح</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>زر الجمع</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>زر {0}</value>
   </data>
   <data name="Main_TabMovesBetweenFieldsArrows" xml:space="preserve">
     <value>Tab ينتقل بين الحقول، والأسهم تتنقل في قوائم الاقتراحات، وEnter يؤكد. Ctrl/Cmd+O للفتح، وS للحفظ، وN لجديد، وZ للتراجع، وI للتثبيت، وD للتبديل بين طريقة عرض الجهاز وطريقة عرض القائمة، وH لهذا الدليل. يفتح F1 أيضًا هذا الدليل من أي مكان. تحديد مشكلة، أو زر "إصلاح أول مشكلة"، ينقل التركيز إليها مباشرة. كل عنصر تحكم يعلن عن نفسه لقارئات الشاشة.</value>
@@ -2110,8 +2128,11 @@
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>تُعرض الكلمات كأسماء القائمة الخام. بدّل إلى الإنجليزية البسيطة.</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>تُعرض الكلمات كأسماء أزرار بنمط Xbox. بدّل إلى أسماء القائمة الخام.</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>تُعرض الكلمات كأسماء أزرار Nintendo Switch. عبر محوّل مثل Mayflash يتبادل A وB مكانيهما، وكذلك X وY. الوضع المضبوط على وضع محاكاة USB رقم 5 يتصل مباشرة بجهاز Switch، وهناك يتبادل X وY فقط. التالي: أسماء عرض القائمة الأصلية.</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>تُعرض الكلمات كأسماء أزرار بنمط Xbox. التالي: أسماء Nintendo Switch.</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>تُعرض الكلمات بالإنجليزية البسيطة. بدّل إلى أسماء أزرار بنمط Xbox.</value>
@@ -2121,6 +2142,9 @@
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>الكلمات: الإنجليزية البسيطة</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>الكلمات: Switch</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>الكلمات: بنمط Xbox</value>
@@ -2413,11 +2437,17 @@
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>أزرار PlayStation</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>أزرار Nintendo Switch</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>جهاز تحكم عن بعد للتلفاز</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>جهاز تحكم عن بعد للتلفاز</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>يُكتب كـ {0}</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>أزرار Xbox</value>

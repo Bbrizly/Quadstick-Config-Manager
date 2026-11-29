@@ -105,7 +105,8 @@ public class ActionNameUiTests
 
         Assert.Contains("Shoot", Card1());
 
-        // Styles cycle friendly -> Xbox -> raw.
+        // Styles cycle friendly -> Xbox -> Switch -> raw.
+        w.CycleLabelStyleForPreview();
         w.CycleLabelStyleForPreview();
         w.CycleLabelStyleForPreview();
         Dispatcher.UIThread.RunJobs();

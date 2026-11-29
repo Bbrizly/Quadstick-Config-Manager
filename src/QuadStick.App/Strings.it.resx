@@ -1905,8 +1905,26 @@ Scelga una parte del QuadStick a sinistra per vedere cosa fa in questa modalità
   <data name="Main_StopAskingAboutCrashReports" xml:space="preserve">
     <value>Smetti di chiedere informazioni sui rapporti di arresto anomalo</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>Pulsante Acquisizione</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>Switch {0}</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>Pulsante HOME</value>
+  </data>
   <data name="Main_SwitchJacks" xml:space="preserve">
     <value>Jack per interruttori</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>Pulsante Meno</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>Pulsante Più</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>Pulsante {0}</value>
   </data>
   <data name="Main_TabMovesBetweenFieldsArrows" xml:space="preserve">
     <value>Tab passa da un campo all'altro, le frecce navigano gli elenchi di suggerimenti, Invio conferma. Ctrl/Cmd+O apre, S salva, N nuovo, Z annulla, I installa, D passa tra vista Dispositivo e vista Elenco, H questa guida. F1 apre questa guida anche da qualsiasi punto. Selezionare un problema, o il pulsante Correggi il primo problema, sposta subito il focus su di esso. Ogni controllo si annuncia agli screen reader.</value>
@@ -2110,8 +2128,11 @@ Può modificare questa impostazione in qualsiasi momento in Impostazioni, in Ava
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>Le parole sono mostrate come nomi elenco grezzi. Passa a italiano semplice.</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>Le parole sono mostrate come nomi pulsante in stile Xbox. Passa ai nomi elenco grezzi.</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>Le parole sono mostrate come nomi dei pulsanti di Nintendo Switch. Con un adattatore come Mayflash, A e B si scambiano di posto, e così X e Y. Una modalità impostata sulla modalità di emulazione USB 5 è collegata direttamente alla Switch, dove si scambiano solo X e Y. Poi: i nomi grezzi della vista elenco.</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>Le parole sono mostrate come nomi pulsante in stile Xbox. Poi: nomi Nintendo Switch.</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>Le parole sono mostrate in italiano semplice. Passa ai nomi pulsante in stile Xbox.</value>
@@ -2121,6 +2142,9 @@ Può modificare questa impostazione in qualsiasi momento in Impostazioni, in Ava
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>Parole: Italiano semplice</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>Parole: Switch</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>Parole: stile Xbox</value>
@@ -2413,11 +2437,17 @@ Blu, INPUT: cosa fa la Sua bocca. i nomi mp_… sono i fori del boccaglio (mp_le
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>Pulsanti PlayStation</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>Pulsanti Nintendo Switch</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>Telecomando TV</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>Telecomando TV</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>Scritto come {0}</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>Pulsanti Xbox</value>

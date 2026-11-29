@@ -76,7 +76,7 @@ public partial class MainWindow : Window
     // button cycles plain English -> Xbox-style button names -> the raw token
     // the List View and the CSV use ("mp_left_sip_soft"), so the views speak
     // whichever vocabulary the user thinks in.
-    int _labelStyle = 1; // 0 = raw list names, 1 = plain English, 2 = Xbox style
+    int _labelStyle = 1; // 0 = raw list names, 1 = plain English, 2 = Xbox style, 3 = Switch
     bool _friendlyLabels => _labelStyle != 0;
     QsModel _model;
     AppSettings _settings = Settings.Load();
@@ -1843,7 +1843,7 @@ public partial class MainWindow : Window
     // spelling and no button art, the other two get the words and the art.
     void ToggleLabelStyle()
     {
-        _labelStyle = (_labelStyle + 1) % 3;
+        _labelStyle = (_labelStyle + 1) % 4;
         UpdateLabelStyleButton();
         if (CurrentSheet?.Type != SheetType.ProfileName) return;
         if (_deviceView) { BuildDeviceView(); BuildZoneDetail(); }
@@ -1856,14 +1856,20 @@ public partial class MainWindow : Window
         {
             0 => Strings.Main_WordsListNames,
             1 => Strings.Main_WordsPlainEnglish,
-            _ => Strings.Main_WordsXboxStyle,
+            2 => Strings.Main_WordsXboxStyle,
+            _ => Strings.Main_WordsSwitchStyle,
         };
-        AutomationProperties.SetName(LabelStyleButton, _labelStyle switch
+        var said = _labelStyle switch
         {
             0 => Strings.Main_WordsAreShownAsRaw,
             1 => Strings.Main_WordsAreShownInPlain,
-            _ => Strings.Main_WordsAreShownAsXbox,
-        });
+            2 => Strings.Main_WordsAreShownAsXboxNext,
+            _ => Strings.Main_WordsAreShownAsSwitch,
+        };
+        AutomationProperties.SetName(LabelStyleButton, said);
+        // The Switch style carries a caveat about adapters that a sighted
+        // reader needs as much as a screen reader does.
+        ToolTip.SetTip(LabelStyleButton, said);
     }
 
     void UpdateFormatToggleButton()
@@ -2858,11 +2864,52 @@ public partial class MainWindow : Window
     {
         // Avalonia templates a null item during measure before any value binds.
         var t = token ?? "";
-        return _labelStyle == 0 ? t : FriendlyToken(t, _labelStyle == 2);
+        return _labelStyle == 0 ? t : FriendlyToken(t, NameStyle);
     }
 
-    internal static string FriendlyToken(string t, bool xboxStyle)
+    // Which console's names the words and the art use. Null is plain English.
+    ControllerPromptStyle? NameStyle => _labelStyle switch
     {
+        2 => ControllerPromptStyle.Xbox,
+        3 => SwitchStyleFor(_file?.Document, CurrentSheet),
+        _ => null,
+    };
+
+    // A mode the file puts in USB mode 5 is on a Switch with no adapter, so it
+    // gets the firmware's own wiring. Anything else is assumed to go through
+    // an adapter, which is the only way modes 0 to 4 reach a Switch.
+    internal static ControllerPromptStyle SwitchStyleFor(ProfileDocument? doc, ModeSheet? sheet) =>
+        doc is not null && sheet is not null && Validator.EmulationModeOf(doc, sheet) == 5
+            ? ControllerPromptStyle.SwitchDirect
+            : ControllerPromptStyle.SwitchAdapter;
+
+    // The Switch's own names, from Drew Redepenning's table for an adapter
+    // (2026-11-29) and the firmware's mode 5 branch (DataFlow.c).
+    static string? SwitchName(string t, ControllerPromptStyle style) =>
+        OutputVisuals.SwitchLetter(t, style) is { } letter
+            ? string.Format(CultureInfo.CurrentCulture, Strings.Main_SwitchFaceButton, letter)
+            : t switch
+            {
+                "left_1" or "left_bumper" => string.Format(CultureInfo.CurrentCulture, Strings.Main_SwitchShoulder, "L"),
+                "right_1" or "right_bumper" => string.Format(CultureInfo.CurrentCulture, Strings.Main_SwitchShoulder, "R"),
+                "left_2" or "left_trigger" => string.Format(CultureInfo.CurrentCulture, Strings.Main_SwitchShoulder, "ZL"),
+                "right_2" or "right_trigger" => string.Format(CultureInfo.CurrentCulture, Strings.Main_SwitchShoulder, "ZR"),
+                "left_3" or "left_stick" => Strings.Main_LeftStickClick,
+                "right_3" or "right_stick" => Strings.Main_RightStickClick,
+                "select" or "back" => Strings.Main_SwitchMinus,
+                "start" => Strings.Main_SwitchPlus,
+                "ps3" or "guide" => Strings.Main_SwitchHome,
+                // Mode 5 sends Capture from touch. What an adapter does with
+                // it nobody has checked, so there it keeps its own name.
+                "touch" or "capture" when style == ControllerPromptStyle.SwitchDirect => Strings.Main_SwitchCapture,
+                _ => null,
+            };
+
+    internal static string FriendlyToken(string t, ControllerPromptStyle? style)
+    {
+        if (style is ControllerPromptStyle.SwitchAdapter or ControllerPromptStyle.SwitchDirect
+            && SwitchName(t, style.Value) is { } onSwitch) return onSwitch;
+        bool xboxStyle = style == ControllerPromptStyle.Xbox;
         // "Ps3" and "Xac" are what Humanize makes of two names that are printed
         // on hardware. Neither is a word, so neither gets sentence case.
         if (t == "ps3") return xboxStyle ? Strings.Main_XboxButton : "PS";
@@ -2881,8 +2928,7 @@ public partial class MainWindow : Window
         // hands back a wordless kind and every caller draws the token.
         _labelStyle == 0
             ? new(token ?? "", OutputVisualKind.Generic, (label ?? TokenLabel)(token ?? ""))
-            : OutputVisuals.For(token, label ?? TokenLabel,
-                _labelStyle == 2 ? ControllerPromptStyle.Xbox : null);
+            : OutputVisuals.For(token, label ?? TokenLabel, NameStyle);
 
     static string OutputDisplayLabel(Binding binding, Func<string, string> tokenLabel,
                                      int labelStyle)
@@ -8362,6 +8408,12 @@ public partial class MainWindow : Window
     {
         var cur = (current ?? "").Trim();
         var all = new List<string>();
+        // Switch names would list every face button twice, once per spelling,
+        // so that style keeps the Xbox spellings and heads them as the Switch.
+        var switchStyle = vocabularyFilter ? NameStyle : null;
+        if (!OutputVisuals.IsSwitch(switchStyle)) switchStyle = null;
+        string GroupTitle(string s) =>
+            switchStyle is not null && s == Strings.Outputs_XboxButtons ? Strings.Outputs_SwitchButtons : s;
 
         // The list the levels and the search read. Rebuilt when the reader
         // changes vocabulary, in place, so the closures already holding it see
@@ -8370,7 +8422,7 @@ public partial class MainWindow : Window
         {
             all.Clear();
             all.AddRange(vocabularyFilter
-                ? OutputCatalog.InVocabulary(options, _settings.PickerVocabulary)
+                ? OutputCatalog.InVocabulary(options, switchStyle is null ? _settings.PickerVocabulary : "Xbox")
                 : options);
             // The value this row already holds is never filtered out from
             // under it, whatever vocabulary it is spelled in.
@@ -8421,7 +8473,11 @@ public partial class MainWindow : Window
             // The name on the pad, when the firmware's word is not printed on
             // it anywhere. A PS5 owner hunting for Options finds "start" and
             // gives up, which is the bug this line answers.
-            var also = OutputCatalog.OtherNames(token);
+            // In Switch names the file's word is the one nobody can see, and
+            // it is the one that overlaps: Switch B is written as A.
+            var also = switchStyle is { } sw && SwitchName(token, sw) is not null
+                ? string.Format(CultureInfo.CurrentCulture, Strings.Outputs_WrittenAs, token)
+                : OutputCatalog.OtherNames(token);
             Control face = visualFor is null
                 ? new TextBlock
                 { Text = labelFor(token), FontSize = Size("BodySize"), TextWrapping = TextWrapping.Wrap }
@@ -8536,7 +8592,7 @@ public partial class MainWindow : Window
             back.Click += (_, _) => { if (sub is null) ShowLevel(null, null); else ShowLevel(cat, null); };
             body.Children.Add(back);
             body.Children.Add(new TextBlock
-            { Text = sub ?? cat, FontSize = Size("SmallSize"), Classes = { "muted" } });
+            { Text = sub is null ? cat : GroupTitle(sub), FontSize = Size("SmallSize"), Classes = { "muted" } });
 
             if (grouping == "Detailed" && sub is null && catalog!.SubOrder.TryGetValue(cat, out var subs))
             {
@@ -8545,7 +8601,7 @@ public partial class MainWindow : Window
                     var tokens = TokensIn(cat, s);
                     if (tokens.Count == 0) continue;
                     var name = s;
-                    body.Children.Add(NavButton(name, tokens.Count, () => ShowLevel(cat, name)));
+                    body.Children.Add(NavButton(GroupTitle(name), tokens.Count, () => ShowLevel(cat, name)));
                 }
                 return;
             }
@@ -8558,6 +8614,8 @@ public partial class MainWindow : Window
             // And it puts A above circle in a controller group, which is not
             // an order anybody looks for a button in.
             items = OutputCatalog.InReadingOrder(items, sub).ToList();
+            if (switchStyle is { } sw)
+                items = items.OrderBy(t => OutputVisuals.SwitchLetter(t, sw) is { } l ? "ABXY".IndexOf(l, StringComparison.Ordinal) : 4).ToList();
             foreach (var t in items) body.Children.Add(Item(t));
         }
 

@@ -78,7 +78,8 @@ public class ListViewTests
         Assert.NotEqual("right_sip", friendly);
         Assert.Contains("sip", friendly, StringComparison.OrdinalIgnoreCase);
 
-        // Plain English, then Xbox style, then the file's own words.
+        // Plain English, then Xbox style, then Switch, then the file's own words.
+        w.CycleLabelStyleForPreview();
         w.CycleLabelStyleForPreview();
         w.CycleLabelStyleForPreview();
         w.UpdateLayout();

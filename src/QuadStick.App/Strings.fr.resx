@@ -1905,8 +1905,26 @@ Choisissez une partie du QuadStick à gauche pour voir ce qu'elle fait dans ce m
   <data name="Main_StopAskingAboutCrashReports" xml:space="preserve">
     <value>Ne plus demander pour les rapports de plantage</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>Bouton Capture</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>Switch {0}</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>Bouton HOME</value>
+  </data>
   <data name="Main_SwitchJacks" xml:space="preserve">
     <value>Prises de contacteurs</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>Bouton Moins</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>Bouton Plus</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>Bouton {0}</value>
   </data>
   <data name="Main_TabMovesBetweenFieldsArrows" xml:space="preserve">
     <value>Tab passe d'un champ à l'autre, les flèches parcourent les listes de suggestions, Entrée confirme. Ctrl/Cmd+O ouvrir, S enregistrer, N nouveau, Z annuler, I installer, D bascule entre la vue Appareil et la vue Liste, H ce guide. F1 ouvre aussi ce guide depuis n'importe où. Sélectionner un problème, ou le bouton Corriger le premier problème, place le focus directement dessus. Chaque contrôle s'annonce aux lecteurs d'écran.</value>
@@ -2110,8 +2128,11 @@ Vous pouvez changer cela à tout moment dans Réglages, sous Avancé.</value>
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>Les mots sont affichés avec les noms bruts de la vue liste. Passer en langage clair.</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>Les mots sont affichés avec les noms de boutons style Xbox. Passer aux noms bruts de la vue liste.</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>Les mots sont affichés avec les noms de boutons de la Nintendo Switch. Avec un adaptateur comme Mayflash, A et B échangent leur place, de même que X et Y. Un mode réglé sur le mode d'émulation USB 5 est branché directement sur la Switch, où seuls X et Y s'échangent. Ensuite : les noms bruts de la vue en liste.</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>Les mots sont affichés avec les noms de boutons de style Xbox. Ensuite : noms Nintendo Switch.</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>Les mots sont affichés en langage clair. Passer aux noms de boutons style Xbox.</value>
@@ -2121,6 +2142,9 @@ Vous pouvez changer cela à tout moment dans Réglages, sous Avancé.</value>
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>Mots : langage clair</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>Mots : Switch</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>Mots : style Xbox</value>
@@ -2413,11 +2437,17 @@ Bleu, INPUTS : ce que fait votre bouche. Les noms mp_… sont les trous de l'emb
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>Boutons PlayStation</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>Boutons Nintendo Switch</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>Télécommande TV</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>Télécommande TV</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>Écrit sous la forme {0}</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>Boutons Xbox</value>

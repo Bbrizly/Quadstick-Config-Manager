@@ -887,6 +887,24 @@ Móšt prófíléš hávé júšt óñé módé, šó thíš líšt óftéñ šh
   <data name="Main_RemoveThisOutputFromMapping" xml:space="preserve">
     <value>[Rémóvé {0} fróm thíš máppíñg xxxxxxxxxxx]</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>[Çáptúré búttóñ xxxxx]</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>[Šwítçh {0} xxxx]</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>[Hómé búttóñ xxxx]</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>[Míñúš búttóñ xxxx]</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>[Plúš búttóñ xxxx]</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>[{0} búttóñ xxxx]</value>
+  </data>
   <data name="Main_TheseArePressedTogether" xml:space="preserve">
     <value>[Théšé áré préššéd tógéthér áš óñé çómbó. xxxxxxxxxxxxxxxx]</value>
   </data>
@@ -2146,8 +2164,11 @@ Whát íš šéñt góéš tó PóštHóg, óñ šérvérš íñ thé Úñítéd
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>[Wórdš áré šhówñ áš ráw líšt-víéw ñáméš. Šwítçh tó pláíñ Éñglíšh. xxxxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>[Wórdš áré šhówñ áš Xbóx štýlé búttóñ ñáméš. Šwítçh tó thé ráw líšt-víéw ñáméš. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>[Wórdš áré šhówñ áš Ñíñtéñdó Šwítçh búttóñ ñáméš. Thróúgh áñ ádáptér šúçh áš Máýflášh, Á áñd B šwáp pláçéš, áñd šó dó X áñd Ý. Á módé šét tó ÚŠB émúlátíóñ módé 5 íš plúggéd štráíght íñtó thé Šwítçh, whéré óñlý X áñd Ý šwáp. Ñéxt: thé ráw líšt-víéw ñáméš. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>[Wórdš áré šhówñ áš Xbóx štýlé búttóñ ñáméš. Ñéxt: Ñíñtéñdó Šwítçh ñáméš. xxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>[Wórdš áré šhówñ íñ pláíñ Éñglíšh. Šwítçh tó Xbóx štýlé búttóñ ñáméš. xxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
@@ -2157,6 +2178,9 @@ Whát íš šéñt góéš tó PóštHóg, óñ šérvérš íñ thé Úñítéd
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>[Pláíñ Éñglíšh xxxxx]</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>[Wórdš: Šwítçh xxxxx]</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>[Wórdš: Xbóx štýlé xxxxxx]</value>
@@ -2273,7 +2297,7 @@ Blúé, ÍÑPÚTŠ: whát ýóúr móúth dóéš. mp_… ñáméš áré móút
     <value>[Módéš {0} štíll hávé ñó wáý tó šwítçh áñd wéré léft áš théý wéré, béçáúšé théír šídé túbé íš íñ úšé ór théý hávé ñó rówš tó špáré. Áñýóñé whó réáçhéš óñé štáýš théré úñtíl ýóú ádd á wáý óút. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
   <data name="Modes_PushedPastLimit" xml:space="preserve">
-    <value>[Thé módé thát wáš ñúmbér 16 íš ñów ñúmbér 17, pášt thé dévíçé'š 16 módéš, šó ítš çóñtrólš áré ñót réád. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+    <value>[Thé módé thát wáš ñúmbér 16 íš ñów ñúmbér 17, pášt thé dévíçé'š 16 módéš, šó ítš çóñtrólš áré ñót réád. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
   <data name="Modes_ModeCopied" xml:space="preserve">
     <value>[Módé çópíéd. xxxx]</value>
@@ -2474,11 +2498,17 @@ Blúé, ÍÑPÚTŠ: whát ýóúr móúth dóéš. mp_… ñáméš áré móút
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>[PláýŠtátíóñ búttóñš xxxxxxx]</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>[Ñíñtéñdó Šwítçh búttóñš xxxxxxxxx]</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>[TV rémóté xxx]</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>[TV rémóté xxx]</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>[Wríttéñ áš {0} xxxxx]</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>[Xbóx búttóñš xxxx]</value>
@@ -3819,7 +3849,7 @@ Bróók ádáptérš fór thé PŠ5 (Bróók FGÇ 2, P5 áñd P5š): módé 4, w
     <value>[Máké á príñtáblé šhéét óf thíš prófílé'š çóñtrólš íñ évérý módé. Ít ópéñš íñ ýóúr brówšér. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
   <data name="Sheet_ModePastLimit" xml:space="preserve">
-    <value>[{0} (pášt thé dévíçé'š 16 módéš, ítš çóñtrólš áré ñót réád) xxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+    <value>[{0} (pášt thé dévíçé'š 16 módéš, ítš çóñtrólš áré ñót réád) xxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
   <data name="Sheet_SaveTitle" xml:space="preserve">
     <value>[Šávé référéñçé šhéét xxxxxxxx]</value>
@@ -3871,5 +3901,47 @@ Bróók ádáptérš fór thé PŠ5 (Bróók FGÇ 2, P5 áñd P5š): módé 4, w
   </data>
   <data name="Sheet_CouldNotSave" xml:space="preserve">
     <value>[Çóúld ñót šávé thé référéñçé šhéét tó {0}: {1} xxxxxxxxxxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsTitle" xml:space="preserve">
+    <value>[Íñštáll óñ thé QúádŠtíçk áš xxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsBody" xml:space="preserve">
+    <value>[Thé ñámé šétš whéré thíš prófílé šítš óñ thé prófílé šwítçh: défáúlt fíršt, théñ thé réšt íñ Á tó Ž órdér. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsName" xml:space="preserve">
+    <value>[Prófílé ñámé óñ thé QúádŠtíçk xxxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsInstall" xml:space="preserve">
+    <value>[Íñštáll xx]</value>
+  </data>
+  <data name="Install_AsTypeAName" xml:space="preserve">
+    <value>[Týpé á ñámé fór thé prófílé. xxxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsPosition" xml:space="preserve">
+    <value>[Prófílé {0} óf {1} óñ thé prófílé šwítçh. xxxxxxxxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsReplaces" xml:space="preserve">
+    <value>[Répláçéš {0} óñ thé QúádŠtíçk. Thé óld fílé íš báçkéd úp fíršt. xxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsMoves" xml:space="preserve">
+    <value>[Móvéš dówñ óñé: {0}. xxxxxxxx]</value>
+  </data>
+  <data name="Install_AsMove" xml:space="preserve">
+    <value>[{0} ({1} tó {2}) xxxxxx]</value>
+  </data>
+  <data name="Install_AsDropped" xml:space="preserve">
+    <value>[Thé šwítçh štópš át 32 prófíléš, šó ít wíll ñó lóñgér réáçh: {0}. xxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsNotListed" xml:space="preserve">
+    <value>[Thé prófílé šwítçh wíll ñévér réáçh thíš ñámé: ít štópš át 32 prófíléš áñd škípš áñý ñámé éñdíñg íñ préfš. Píçk áñóthér ñámé. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+  </data>
+  <data name="Install_AsCancelled" xml:space="preserve">
+    <value>[Íñštáll çáñçélléd. xxxxxxx]</value>
+  </data>
+  <data name="DevicePage_EmulationAskTitle" xml:space="preserve">
+    <value>[Çháñgé thé módé fór évérý prófílé? xxxxxxxxxxxxx]</value>
+  </data>
+  <data name="DevicePage_EmulationAskBody" xml:space="preserve">
+    <value>[Thíš íš thé módé thé QúádŠtíçk štártš íñ, fór évérý prófílé. Tó pláý óñé gámé óñ áñóthér çóñšólé, šét thé módé íñ thát prófílé'š Préféréñçéš íñštéád, šó défáúlt štáýš á šáfé wáý báçk. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
 </root>

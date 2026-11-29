@@ -887,6 +887,24 @@ Most profiles have just one mode, so this list often shows a single entry. That 
   <data name="Main_RemoveThisOutputFromMapping" xml:space="preserve">
     <value>Remove {0} from this mapping</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>Capture button</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>Switch {0}</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>Home button</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>Minus button</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>Plus button</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>{0} button</value>
+  </data>
   <data name="Main_TheseArePressedTogether" xml:space="preserve">
     <value>These are pressed together as one combo.</value>
   </data>
@@ -2146,8 +2164,11 @@ You can change this any time in Settings, under Advanced.</value>
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>Words are shown as raw list-view names. Switch to plain English.</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>Words are shown as Xbox style button names. Switch to the raw list-view names.</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>Words are shown as Nintendo Switch button names. Through an adapter such as Mayflash, A and B swap places, and so do X and Y. A mode set to USB emulation mode 5 is plugged straight into the Switch, where only X and Y swap. Next: the raw list-view names.</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>Words are shown as Xbox style button names. Next: Nintendo Switch names.</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>Words are shown in plain English. Switch to Xbox style button names.</value>
@@ -2157,6 +2178,9 @@ You can change this any time in Settings, under Advanced.</value>
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>Plain English</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>Words: Switch</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>Words: Xbox style</value>
@@ -2474,11 +2498,17 @@ Blue, INPUTS: what your mouth does. mp_… names are mouthpiece holes (mp_left_s
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>PlayStation buttons</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>Nintendo Switch buttons</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>TV remote</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>TV remote</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>Written as {0}</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>Xbox buttons</value>

@@ -242,7 +242,7 @@ public class ReferenceSheetTests
     [Fact]
     public void Xbox_style_names_the_buttons_the_xbox_way()
     {
-        var html = ReferenceSheet.Build(Doc(Mode("A", Bind("x", "normal", "lip"))), Day, xboxNames: true);
+        var html = ReferenceSheet.Build(Doc(Mode("A", Bind("x", "normal", "lip"))), Day, ControllerPromptStyle.Xbox);
 
         Assert.Equal(new[] { "<div>" + Strings.Main_AButton + "</div>" }, Cells(html, "Lip"));
     }

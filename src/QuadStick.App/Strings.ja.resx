@@ -1905,8 +1905,26 @@
   <data name="Main_StopAskingAboutCrashReports" xml:space="preserve">
     <value>クラッシュレポートについて確認しない</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>キャプチャーボタン</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>Switch {0}</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>HOME ボタン</value>
+  </data>
   <data name="Main_SwitchJacks" xml:space="preserve">
     <value>スイッチジャック</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>－ボタン</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>＋ボタン</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>{0} ボタン</value>
   </data>
   <data name="Main_TabMovesBetweenFieldsArrows" xml:space="preserve">
     <value>Tabでフィールド間を移動、矢印キーで候補リストを操作、Enterで確定します。Ctrl/Cmd+Oで開く、Sで保存、Nで新規、Zで元に戻す、Iでインストール、Dでデバイスビューとリストビューを切り替え、Hでこのガイドを表示。F1はどこからでもこのガイドを開きます。問題を選択するか「最初の問題を修正」ボタンを押すと、フォーカスが直接そこに移動します。すべてのコントロールはスクリーンリーダーに自身を通知します。</value>
@@ -2108,8 +2126,11 @@
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>単語はリスト表示の生の名前で表示されています。プレーン英語に切り替えます。</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>単語は Xbox 形式のボタン名で表示されています。リスト表示の生の名前に切り替えます。</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>単語は Nintendo Switch のボタン名で表示されています。Mayflash などのアダプターを通すと、A と B、X と Y がそれぞれ入れ替わります。USB エミュレーションモード 5 に設定したモードは Switch に直接つながり、入れ替わるのは X と Y だけです。次はリスト表示の生の名前です。</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>単語は Xbox 形式のボタン名で表示されています。次は Nintendo Switch の名前です。</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>単語はプレーン英語で表示されています。Xbox 形式のボタン名に切り替えます。</value>
@@ -2119,6 +2140,9 @@
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>単語：プレーン英語</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>単語：Switch</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>単語：Xbox 形式</value>
@@ -2411,11 +2435,17 @@
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>PlayStation ボタン</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>Nintendo Switch のボタン</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>テレビリモコン</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>テレビリモコン</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>{0} として書き込み</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>Xbox ボタン</value>

@@ -1905,8 +1905,26 @@ Wählen Sie links einen Teil des QuadStick aus, um zu sehen, was er in diesem Mo
   <data name="Main_StopAskingAboutCrashReports" xml:space="preserve">
     <value>Nicht mehr nach Absturzberichten fragen</value>
   </data>
+  <data name="Main_SwitchCapture" xml:space="preserve">
+    <value>Aufnahmetaste</value>
+  </data>
+  <data name="Main_SwitchFaceButton" xml:space="preserve">
+    <value>Switch {0}</value>
+  </data>
+  <data name="Main_SwitchHome" xml:space="preserve">
+    <value>HOME-Taste</value>
+  </data>
   <data name="Main_SwitchJacks" xml:space="preserve">
     <value>Schalterbuchsen</value>
+  </data>
+  <data name="Main_SwitchMinus" xml:space="preserve">
+    <value>Minus-Taste</value>
+  </data>
+  <data name="Main_SwitchPlus" xml:space="preserve">
+    <value>Plus-Taste</value>
+  </data>
+  <data name="Main_SwitchShoulder" xml:space="preserve">
+    <value>Taste {0}</value>
   </data>
   <data name="Main_TabMovesBetweenFieldsArrows" xml:space="preserve">
     <value>Tab bewegt sich zwischen Feldern, Pfeiltasten navigieren in Vorschlagslisten, Enter bestätigt. Strg/Cmd+O öffnen, S speichern, N neu, Z rückgängig, I installieren, D zwischen Geräteansicht und Listenansicht wechseln, H diese Anleitung. F1 öffnet diese Anleitung ebenfalls von überall. Die Auswahl eines Problems, oder die Schaltfläche Erstes Problem beheben, springt den Fokus direkt dorthin. Jedes Steuerelement kündigt sich bei Bildschirmlesegeräten an.</value>
@@ -2110,8 +2128,11 @@ Sie können dies jederzeit in den Einstellungen unter Erweitert ändern.</value>
   <data name="Main_WordsAreShownAsRaw" xml:space="preserve">
     <value>Wörter werden als rohe Listenansicht-Namen angezeigt. Wechseln Sie zu Klartext.</value>
   </data>
-  <data name="Main_WordsAreShownAsXbox" xml:space="preserve">
-    <value>Wörter werden als Tastennamen im Xbox-Stil angezeigt. Wechseln Sie zu den rohen Listenansicht-Namen.</value>
+  <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
+    <value>Wörter werden als Tastennamen der Nintendo Switch angezeigt. Über einen Adapter wie Mayflash tauschen A und B die Plätze, ebenso X und Y. Ein Modus mit USB-Emulationsmodus 5 steckt direkt an der Switch, dort tauschen nur X und Y. Als Nächstes: die rohen Namen der Listenansicht.</value>
+  </data>
+  <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
+    <value>Wörter werden als Tastennamen im Xbox-Stil angezeigt. Als Nächstes: Nintendo-Switch-Namen.</value>
   </data>
   <data name="Main_WordsAreShownInPlain" xml:space="preserve">
     <value>Wörter werden in Klartext angezeigt. Wechseln Sie zu Tastennamen im Xbox-Stil.</value>
@@ -2121,6 +2142,9 @@ Sie können dies jederzeit in den Einstellungen unter Erweitert ändern.</value>
   </data>
   <data name="Main_WordsPlainEnglish" xml:space="preserve">
     <value>Wörter: Klartext</value>
+  </data>
+  <data name="Main_WordsSwitchStyle" xml:space="preserve">
+    <value>Wörter: Switch</value>
   </data>
   <data name="Main_WordsXboxStyle" xml:space="preserve">
     <value>Wörter: Xbox-Stil</value>
@@ -2413,11 +2437,17 @@ Blau, INPUTS: was Ihr Mund tut. mp_…-Namen sind die Mundstück-Öffnungen (mp_
   <data name="Outputs_PlayStationButtons" xml:space="preserve">
     <value>PlayStation-Tasten</value>
   </data>
+  <data name="Outputs_SwitchButtons" xml:space="preserve">
+    <value>Nintendo-Switch-Tasten</value>
+  </data>
   <data name="Outputs_TVRemote" xml:space="preserve">
     <value>TV-Fernbedienung</value>
   </data>
   <data name="Outputs_TVRemote2" xml:space="preserve">
     <value>TV-Fernbedienung</value>
+  </data>
+  <data name="Outputs_WrittenAs" xml:space="preserve">
+    <value>Geschrieben als {0}</value>
   </data>
   <data name="Outputs_XboxButtons" xml:space="preserve">
     <value>Xbox-Tasten</value>
