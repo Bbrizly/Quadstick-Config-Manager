@@ -2129,7 +2129,10 @@ To ustawienie można zmienić w dowolnym momencie w Ustawieniach, w sekcji Zaawa
     <value>Słowa są pokazane jako surowe nazwy z widoku listy. Przełącz na zwykły angielski.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>Słowa są pokazane jako nazwy przycisków Nintendo Switch. Przez adapter, taki jak Mayflash, A i B zamieniają się miejscami, tak samo X i Y. Tryb ustawiony na tryb emulacji USB 5 jest podłączony prosto do Switcha, gdzie zamieniają się tylko X i Y. Dalej: surowe nazwy z widoku listy.</value>
+    <value>Słowa są pokazane jako nazwy przycisków Nintendo Switch. Dalej: surowe nazwy z widoku listy.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Przez adapter, taki jak Mayflash, A i B zamieniają się miejscami, tak samo X i Y. Tryb ustawiony na tryb emulacji USB 5 jest podłączony prosto do Switcha, gdzie zamieniają się tylko X i Y.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>Słowa są pokazane jako nazwy przycisków w stylu Xbox. Dalej: nazwy Nintendo Switch.</value>

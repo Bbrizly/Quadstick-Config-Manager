@@ -2129,7 +2129,10 @@
     <value>단어가 목록 보기의 원래 이름으로 표시됩니다. 쉬운 영어로 전환하세요.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>단어가 Nintendo Switch 버튼 이름으로 표시됩니다. Mayflash 같은 어댑터를 거치면 A와 B, X와 Y가 서로 바뀝니다. USB 에뮬레이션 모드 5로 설정한 모드는 Switch에 바로 연결되며, X와 Y만 바뀝니다. 다음: 목록 보기의 원래 이름.</value>
+    <value>단어가 Nintendo Switch 버튼 이름으로 표시됩니다. 다음: 목록 보기의 원래 이름.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Mayflash 같은 어댑터를 거치면 A와 B, X와 Y가 서로 바뀝니다. USB 에뮬레이션 모드 5로 설정한 모드는 Switch에 바로 연결되며, X와 Y만 바뀝니다.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>단어가 Xbox 스타일 버튼 이름으로 표시됩니다. 다음: Nintendo Switch 이름.</value>

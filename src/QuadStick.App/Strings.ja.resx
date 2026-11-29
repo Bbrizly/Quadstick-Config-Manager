@@ -2127,7 +2127,10 @@
     <value>単語はリスト表示の生の名前で表示されています。プレーン英語に切り替えます。</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>単語は Nintendo Switch のボタン名で表示されています。Mayflash などのアダプターを通すと、A と B、X と Y がそれぞれ入れ替わります。USB エミュレーションモード 5 に設定したモードは Switch に直接つながり、入れ替わるのは X と Y だけです。次はリスト表示の生の名前です。</value>
+    <value>単語は Nintendo Switch のボタン名で表示されています。次はリスト表示の生の名前です。</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Mayflash などのアダプターを通すと、A と B、X と Y がそれぞれ入れ替わります。USB エミュレーションモード 5 に設定したモードは Switch に直接つながり、入れ替わるのは X と Y だけです。</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>単語は Xbox 形式のボタン名で表示されています。次は Nintendo Switch の名前です。</value>

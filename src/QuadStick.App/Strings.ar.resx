@@ -2129,7 +2129,10 @@
     <value>تُعرض الكلمات كأسماء القائمة الخام. بدّل إلى الإنجليزية البسيطة.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>تُعرض الكلمات كأسماء أزرار Nintendo Switch. عبر محوّل مثل Mayflash يتبادل A وB مكانيهما، وكذلك X وY. الوضع المضبوط على وضع محاكاة USB رقم 5 يتصل مباشرة بجهاز Switch، وهناك يتبادل X وY فقط. التالي: أسماء عرض القائمة الأصلية.</value>
+    <value>تُعرض الكلمات كأسماء أزرار Nintendo Switch. التالي: أسماء عرض القائمة الأصلية.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>عبر محوّل مثل Mayflash يتبادل A وB مكانيهما، وكذلك X وY. الوضع المضبوط على وضع محاكاة USB رقم 5 يتصل مباشرة بجهاز Switch، وهناك يتبادل X وY فقط.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>تُعرض الكلمات كأسماء أزرار بنمط Xbox. التالي: أسماء Nintendo Switch.</value>

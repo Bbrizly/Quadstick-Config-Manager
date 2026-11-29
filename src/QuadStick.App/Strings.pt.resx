@@ -2129,7 +2129,10 @@ Você pode alterar isso a qualquer momento em Configurações, em Avançado.</va
     <value>As palavras são mostradas como nomes brutos da visualização em lista. Mude para inglês simples.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>As palavras são mostradas como nomes de botões do Nintendo Switch. Com um adaptador como o Mayflash, A e B trocam de lugar, assim como X e Y. Um modo definido no modo de emulação USB 5 é ligado direto ao Switch, onde só X e Y trocam. Próximo: os nomes brutos da vista de lista.</value>
+    <value>As palavras são mostradas como nomes de botões do Nintendo Switch. Próximo: os nomes brutos da vista de lista.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Com um adaptador como o Mayflash, A e B trocam de lugar, assim como X e Y. Um modo definido no modo de emulação USB 5 é ligado direto ao Switch, onde só X e Y trocam.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>As palavras são mostradas como nomes de botões no estilo Xbox. Próximo: nomes do Nintendo Switch.</value>

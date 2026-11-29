@@ -2129,7 +2129,10 @@ Può modificare questa impostazione in qualsiasi momento in Impostazioni, in Ava
     <value>Le parole sono mostrate come nomi elenco grezzi. Passa a italiano semplice.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>Le parole sono mostrate come nomi dei pulsanti di Nintendo Switch. Con un adattatore come Mayflash, A e B si scambiano di posto, e così X e Y. Una modalità impostata sulla modalità di emulazione USB 5 è collegata direttamente alla Switch, dove si scambiano solo X e Y. Poi: i nomi grezzi della vista elenco.</value>
+    <value>Le parole sono mostrate come nomi dei pulsanti di Nintendo Switch. Poi: i nomi grezzi della vista elenco.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Con un adattatore come Mayflash, A e B si scambiano di posto, e così X e Y. Una modalità impostata sulla modalità di emulazione USB 5 è collegata direttamente alla Switch, dove si scambiano solo X e Y.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>Le parole sono mostrate come nomi pulsante in stile Xbox. Poi: nomi Nintendo Switch.</value>

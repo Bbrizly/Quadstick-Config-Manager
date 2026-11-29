@@ -2165,7 +2165,10 @@ You can change this any time in Settings, under Advanced.</value>
     <value>Words are shown as raw list-view names. Switch to plain English.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>Words are shown as Nintendo Switch button names. Through an adapter such as Mayflash, A and B swap places, and so do X and Y. A mode set to USB emulation mode 5 is plugged straight into the Switch, where only X and Y swap. Next: the raw list-view names.</value>
+    <value>Words are shown as Nintendo Switch button names. Next: the raw list-view names.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Through an adapter such as Mayflash, A and B swap places, and so do X and Y. A mode set to USB emulation mode 5 is plugged straight into the Switch, where only X and Y swap.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>Words are shown as Xbox style button names. Next: Nintendo Switch names.</value>

@@ -1866,10 +1866,12 @@ public partial class MainWindow : Window
             2 => Strings.Main_WordsAreShownAsXboxNext,
             _ => Strings.Main_WordsAreShownAsSwitch,
         };
+        // The Switch adapter caveat is the help, not the name, so a screen
+        // reader does not hear four sentences on every focus.
+        var help = _labelStyle == 3 ? Strings.Main_WordsSwitchHelp : null;
         AutomationProperties.SetName(LabelStyleButton, said);
-        // The Switch style carries a caveat about adapters that a sighted
-        // reader needs as much as a screen reader does.
-        ToolTip.SetTip(LabelStyleButton, said);
+        AutomationProperties.SetHelpText(LabelStyleButton, help);
+        ToolTip.SetTip(LabelStyleButton, help ?? said);
     }
 
     void UpdateFormatToggleButton()

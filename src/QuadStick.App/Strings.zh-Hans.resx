@@ -2129,7 +2129,10 @@
     <value>文字以原始列表视图名称显示。切换为通俗英语。</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>文字以 Nintendo Switch 按钮名称显示。通过 Mayflash 等转换器时，A 与 B 互换，X 与 Y 也互换。设为 USB 模拟模式 5 的模式直接连接 Switch，此时只有 X 与 Y 互换。下一个：列表视图的原始名称。</value>
+    <value>文字以 Nintendo Switch 按钮名称显示。下一个：列表视图的原始名称。</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>通过 Mayflash 等转换器时，A 与 B 互换，X 与 Y 也互换。设为 USB 模拟模式 5 的模式直接连接 Switch，此时只有 X 与 Y 互换。</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>文字以 Xbox 风格按钮名称显示。下一个：Nintendo Switch 名称。</value>

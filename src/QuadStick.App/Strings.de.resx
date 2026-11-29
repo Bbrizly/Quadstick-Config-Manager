@@ -2129,7 +2129,10 @@ Sie können dies jederzeit in den Einstellungen unter Erweitert ändern.</value>
     <value>Wörter werden als rohe Listenansicht-Namen angezeigt. Wechseln Sie zu Klartext.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>Wörter werden als Tastennamen der Nintendo Switch angezeigt. Über einen Adapter wie Mayflash tauschen A und B die Plätze, ebenso X und Y. Ein Modus mit USB-Emulationsmodus 5 steckt direkt an der Switch, dort tauschen nur X und Y. Als Nächstes: die rohen Namen der Listenansicht.</value>
+    <value>Wörter werden als Tastennamen der Nintendo Switch angezeigt. Als Nächstes: die rohen Namen der Listenansicht.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Über einen Adapter wie Mayflash tauschen A und B die Plätze, ebenso X und Y. Ein Modus mit USB-Emulationsmodus 5 steckt direkt an der Switch, dort tauschen nur X und Y.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>Wörter werden als Tastennamen im Xbox-Stil angezeigt. Als Nächstes: Nintendo-Switch-Namen.</value>

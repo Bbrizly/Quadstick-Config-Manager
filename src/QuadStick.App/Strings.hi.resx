@@ -2129,7 +2129,10 @@
     <value>शब्द रॉ लिस्ट-व्यू नामों के रूप में दिखाए जा रहे हैं। सामान्य अंग्रेज़ी पर स्विच करें।</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>शब्द Nintendo Switch बटन नामों के रूप में दिखाए जा रहे हैं। Mayflash जैसे एडाप्टर से A और B आपस में जगह बदलते हैं, और X और Y भी। USB एमुलेशन मोड 5 पर सेट मोड सीधे Switch में लगता है, जहाँ सिर्फ़ X और Y बदलते हैं। अगला: लिस्ट व्यू के कच्चे नाम।</value>
+    <value>शब्द Nintendo Switch बटन नामों के रूप में दिखाए जा रहे हैं। अगला: लिस्ट व्यू के कच्चे नाम।</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Mayflash जैसे एडाप्टर से A और B आपस में जगह बदलते हैं, और X और Y भी। USB एमुलेशन मोड 5 पर सेट मोड सीधे Switch में लगता है, जहाँ सिर्फ़ X और Y बदलते हैं।</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>शब्द Xbox स्टाइल बटन नामों के रूप में दिखाए जा रहे हैं। अगला: Nintendo Switch नाम।</value>

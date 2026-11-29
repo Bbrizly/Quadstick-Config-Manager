@@ -150,7 +150,9 @@ public sealed class SwitchNamesTests : IDisposable
         var w = Open("Flat");
         var words = w.GetVisualDescendants().OfType<Button>().First(b => b.Name == "LabelStyleButton");
         Assert.Equal(Strings.Main_WordsSwitchStyle, words.Content);
-        Assert.Equal(Strings.Main_WordsAreShownAsSwitch, ToolTip.GetTip(words));
+        Assert.Equal(Strings.Main_WordsAreShownAsSwitch, AutomationProperties.GetName(words));
+        Assert.Equal(Strings.Main_WordsSwitchHelp, AutomationProperties.GetHelpText(words));
+        Assert.Equal(Strings.Main_WordsSwitchHelp, ToolTip.GetTip(words));
         w.Close();
     }
 

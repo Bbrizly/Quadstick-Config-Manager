@@ -2129,7 +2129,10 @@ Vous pouvez changer cela à tout moment dans Réglages, sous Avancé.</value>
     <value>Les mots sont affichés avec les noms bruts de la vue liste. Passer en langage clair.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>Les mots sont affichés avec les noms de boutons de la Nintendo Switch. Avec un adaptateur comme Mayflash, A et B échangent leur place, de même que X et Y. Un mode réglé sur le mode d'émulation USB 5 est branché directement sur la Switch, où seuls X et Y s'échangent. Ensuite : les noms bruts de la vue en liste.</value>
+    <value>Les mots sont affichés avec les noms de boutons de la Nintendo Switch. Ensuite : les noms bruts de la vue en liste.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Avec un adaptateur comme Mayflash, A et B échangent leur place, de même que X et Y. Un mode réglé sur le mode d'émulation USB 5 est branché directement sur la Switch, où seuls X et Y s'échangent.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>Les mots sont affichés avec les noms de boutons de style Xbox. Ensuite : noms Nintendo Switch.</value>

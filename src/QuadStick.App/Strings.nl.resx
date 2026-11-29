@@ -2129,7 +2129,10 @@ U kunt dit op elk moment wijzigen in Instellingen, onder Geavanceerd.</value>
     <value>Woorden worden getoond als ruwe lijstweergavenamen. Schakel over naar gewoon Engels.</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>Woorden worden getoond als knopnamen van de Nintendo Switch. Via een adapter zoals Mayflash wisselen A en B van plaats, en ook X en Y. Een modus met USB-emulatiemodus 5 zit rechtstreeks in de Switch, en daar wisselen alleen X en Y. Hierna: de ruwe namen uit de lijstweergave.</value>
+    <value>Woorden worden getoond als knopnamen van de Nintendo Switch. Hierna: de ruwe namen uit de lijstweergave.</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>Via een adapter zoals Mayflash wisselen A en B van plaats, en ook X en Y. Een modus met USB-emulatiemodus 5 zit rechtstreeks in de Switch, en daar wisselen alleen X en Y.</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>Woorden worden getoond als knopnamen in Xbox-stijl. Hierna: Nintendo Switch-namen.</value>

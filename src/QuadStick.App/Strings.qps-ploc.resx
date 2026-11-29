@@ -2165,7 +2165,10 @@ Whát íš šéñt góéš tó PóštHóg, óñ šérvérš íñ thé Úñítéd
     <value>[Wórdš áré šhówñ áš ráw líšt-víéw ñáméš. Šwítçh tó pláíñ Éñglíšh. xxxxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
   <data name="Main_WordsAreShownAsSwitch" xml:space="preserve">
-    <value>[Wórdš áré šhówñ áš Ñíñtéñdó Šwítçh búttóñ ñáméš. Thróúgh áñ ádáptér šúçh áš Máýflášh, Á áñd B šwáp pláçéš, áñd šó dó X áñd Ý. Á módé šét tó ÚŠB émúlátíóñ módé 5 íš plúggéd štráíght íñtó thé Šwítçh, whéré óñlý X áñd Ý šwáp. Ñéxt: thé ráw líšt-víéw ñáméš. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+    <value>[Wórdš áré šhówñ áš Ñíñtéñdó Šwítçh búttóñ ñáméš. Ñéxt: thé ráw líšt-víéw ñáméš. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
+  </data>
+  <data name="Main_WordsSwitchHelp" xml:space="preserve">
+    <value>[Thróúgh áñ ádáptér šúçh áš Máýflášh, Á áñd B šwáp pláçéš, áñd šó dó X áñd Ý. Á módé šét tó ÚŠB émúlátíóñ módé 5 íš plúggéd štráíght íñtó thé Šwítçh, whéré óñlý X áñd Ý šwáp. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
   </data>
   <data name="Main_WordsAreShownAsXboxNext" xml:space="preserve">
     <value>[Wórdš áré šhówñ áš Xbóx štýlé búttóñ ñáméš. Ñéxt: Ñíñtéñdó Šwítçh ñáméš. xxxxxxxxxxxxxxxxxxxxxxxxxxxx]</value>
