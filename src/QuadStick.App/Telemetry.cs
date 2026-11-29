@@ -201,11 +201,10 @@ public static partial class Telemetry
         if (c is null) return false;
         try
         {
-            var flush = c.FlushAsync();
             // FlushAsync takes no cancellation token, so a timeout stops us
-            // waiting on it, not it working. It keeps draining behind us.
-            if (await Task.WhenAny(flush, Task.Delay(wait)).ConfigureAwait(false) != flush) return false;
-            await flush.ConfigureAwait(false);   // observe a fault instead of leaving it unobserved
+            // waiting on it, not it working. It keeps draining behind us, and
+            // the TimeoutException lands in the catch below as a false.
+            await c.FlushAsync().WaitAsync(wait).ConfigureAwait(false);
             return true;
         }
         catch { return false; }
