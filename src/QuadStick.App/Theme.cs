@@ -41,6 +41,8 @@ public sealed class AppSettings
     // The file is untouched either way: left_1 and left_bumper are one output
     // to the device.
     public string PickerVocabulary = "All"; // All | PlayStation | Xbox
+    // The Words button. Kept so a Switch player does not click twice a launch.
+    public int LabelStyle = 1; // 0 raw list names, 1 plain English, 2 Xbox, 3 Switch
     public double? WinW, WinH, WinX, WinY;     // null = use window defaults
     // Fill the screen on the first run and keep filling it until somebody
     // un-maximizes. WinW and WinH are only written while the window is

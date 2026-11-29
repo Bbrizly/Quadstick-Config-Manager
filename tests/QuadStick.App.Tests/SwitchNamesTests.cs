@@ -156,6 +156,35 @@ public sealed class SwitchNamesTests : IDisposable
         w.Close();
     }
 
+    // A Switch player chooses once, not on every launch. Checked through the
+    // window's own settings, not the file, which parallel tests repoint.
+    [AvaloniaFact]
+    public void The_words_choice_is_saved()
+    {
+        MainWindow.RememberLabelStyle = true;
+        try
+        {
+            var w = Open("Flat");
+            Assert.Equal(3, w.SavedLabelStyleForPreview);
+            w.Close();
+        }
+        finally
+        {
+            MainWindow.RememberLabelStyle = false;
+            var s = Settings.Load();
+            s.LabelStyle = 1;
+            Settings.Save(s);
+        }
+    }
+
+    [Theory]
+    [InlineData(3, 3)]
+    [InlineData(0, 0)]
+    [InlineData(7, 1)]
+    [InlineData(-1, 1)]
+    public void A_saved_words_choice_is_read_back(int saved, int shown) =>
+        Assert.Equal(shown, MainWindow.LabelStyleFrom(new AppSettings { LabelStyle = saved }));
+
     // One Switch B in the list, not one per spelling, and it says what the
     // file gets: picking Switch B writes A, the button the adapter turns into B.
     [AvaloniaFact]

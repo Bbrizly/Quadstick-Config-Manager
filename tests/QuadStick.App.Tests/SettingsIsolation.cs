@@ -15,7 +15,11 @@ namespace QuadStick.App.Tests;
 internal static class SettingsIsolation
 {
     [ModuleInitializer]
-    internal static void Install() =>
+    internal static void Install()
+    {
         Settings.PathOverride = Path.Combine(
             Directory.CreateTempSubdirectory("qscm-tests-").FullName, "settings.json");
+        // A saved Words style would follow one test into the next.
+        MainWindow.RememberLabelStyle = false;
+    }
 }

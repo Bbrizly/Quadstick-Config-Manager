@@ -73,10 +73,12 @@ public partial class MainWindow : Window
     // Cleared whenever the selection moves to another part.
     string? _pickedInput;
     // Device View shows friendly words ("soft sip") by default; the Words
-    // button cycles plain English -> Xbox-style button names -> the raw token
+    // button cycles plain English -> Xbox -> Switch button names -> the raw token
     // the List View and the CSV use ("mp_left_sip_soft"), so the views speak
     // whichever vocabulary the user thinks in.
     int _labelStyle = 1; // 0 = raw list names, 1 = plain English, 2 = Xbox style, 3 = Switch
+    // Off in the test suite, which shares one settings file between tests.
+    internal static bool RememberLabelStyle = true;
     bool _friendlyLabels => _labelStyle != 0;
     QsModel _model;
     AppSettings _settings = Settings.Load();
@@ -930,6 +932,7 @@ public partial class MainWindow : Window
         DeviceViewButton.Click += (_, _) => SetDeviceView(true, rail: false);
         RailViewButton.Click += (_, _) => SetDeviceView(true, rail: true);
         ListViewButton.Click += (_, _) => SetDeviceView(false);
+        if (RememberLabelStyle) _labelStyle = LabelStyleFrom(_settings);
         LabelStyleButton.Click += (_, _) => ToggleLabelStyle();
         UpdateLabelStyleButton();
         // One shape for both views, unlike the card setting beside it: a
@@ -1713,6 +1716,8 @@ public partial class MainWindow : Window
         _model = QsModel.FPS;
         ModelPicker.SelectedIndex = 0;
         ApplyInterfaceScale(_settings.InterfaceScalePercent);
+        _labelStyle = 1;
+        UpdateLabelStyleButton();
     }
 
     // Small public wrapper: ConfirmAsync itself is private, and the Settings
@@ -1841,9 +1846,15 @@ public partial class MainWindow : Window
     // and the raw CSV token names, and rebuild so every dropdown label follows
     // suit. Rows View honours the same switch: raw names get the file's own
     // spelling and no button art, the other two get the words and the art.
+    // A value from a hand-edited or future settings file falls back to plain.
+    internal static int LabelStyleFrom(AppSettings s) => s.LabelStyle is >= 0 and <= 3 ? s.LabelStyle : 1;
+
+    internal int SavedLabelStyleForPreview => _settings.LabelStyle;
+
     void ToggleLabelStyle()
     {
         _labelStyle = (_labelStyle + 1) % 4;
+        if (RememberLabelStyle) { _settings.LabelStyle = _labelStyle; Settings.Save(_settings); }
         UpdateLabelStyleButton();
         if (CurrentSheet?.Type != SheetType.ProfileName) return;
         if (_deviceView) { BuildDeviceView(); BuildZoneDetail(); }
